@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import * as c from '../controllers/feedbackController.js';
+const wrap = fn => (req, res, next) => fn(req, res).catch(next);
+const r = Router();
+r.get('/', wrap(c.list));
+r.post('/', wrap(c.create));
+r.get('/stats', wrap(c.stats));
+r.get('/subjects', wrap(c.subjects));
+r.get('/:id', wrap(c.getOne));
+r.delete('/:id', wrap(c.remove));
+export default r;
